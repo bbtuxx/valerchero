@@ -3,6 +3,20 @@
  "heroSprite": "assets/hero.png",
  "heroKeyed": true,
  "ground": "assets/ground.jpg",
+ "grounds": {
+  "ground": "assets/ground.jpg",
+  "ground2": "assets/ground2.jpg"
+ },
+ "props": {
+  "boulder": "assets/props/boulder.glb",
+  "bush": "assets/props/bush.glb",
+  "crypt": "assets/props/crypt.glb",
+  "deadtree": "assets/props/deadtree.glb",
+  "fir": "assets/props/fir.glb",
+  "oak": "assets/props/oak.glb",
+  "pillar": "assets/props/pillar.glb",
+  "tomb": "assets/props/tomb.glb"
+ },
  "sprites": {
   "bat": "assets/sprites/bat.png",
   "death": "assets/sprites/death.png",
@@ -14,8 +28,15 @@
  "mobs": {
   "bat": "assets/mobs/bat.glb",
   "death": "assets/mobs/death.glb",
+  "ghost": "assets/mobs/ghost.glb",
   "golem": "assets/mobs/golem.glb",
-  "skeleton": "assets/mobs/skeleton.glb"
+  "mudman": "assets/mobs/mudman.glb",
+  "mummy": "assets/mobs/mummy.glb",
+  "plant": "assets/mobs/plant.glb",
+  "skeleton": "assets/mobs/skeleton.glb",
+  "slime": "assets/mobs/slime.glb",
+  "werewolf": "assets/mobs/werewolf.glb",
+  "zombie": "assets/mobs/zombie.glb"
  },
  "icons": {
   "armor": "assets/icons/armor.png",
@@ -27,6 +48,7 @@
   "bracer": "assets/icons/bracer.png",
   "brazier": "assets/icons/brazier.png",
   "candle": "assets/icons/candle.png",
+  "cat": "assets/icons/cat.png",
   "chest": "assets/icons/chest.png",
   "chicken": "assets/icons/chicken.png",
   "clock": "assets/icons/clock.png",
@@ -34,14 +56,18 @@
   "coin": "assets/icons/coin.png",
   "cross": "assets/icons/cross.png",
   "crown": "assets/icons/crown.png",
+  "doves": "assets/icons/doves.png",
   "dumbbell": "assets/icons/dumbbell.png",
   "firestaff": "assets/icons/firestaff.png",
   "garlic": "assets/icons/garlic.png",
+  "guitar": "assets/icons/guitar.png",
   "heart": "assets/icons/heart.png",
   "hourglass": "assets/icons/hourglass.png",
   "knife": "assets/icons/knife.png",
   "lightning": "assets/icons/lightning.png",
+  "lock": "assets/icons/lock.png",
   "magnet": "assets/icons/magnet.png",
+  "map": "assets/icons/map.png",
   "mirror": "assets/icons/mirror.png",
   "pentagram": "assets/icons/pentagram.png",
   "pickles": "assets/icons/pickles.png",
@@ -49,7 +75,9 @@
   "rune": "assets/icons/rune.png",
   "skull": "assets/icons/skull.png",
   "sneakers": "assets/icons/sneakers.png",
+  "tomb": "assets/icons/tomb.png",
   "tome": "assets/icons/tome.png",
+  "trophy": "assets/icons/trophy.png",
   "vacuum": "assets/icons/vacuum.png",
   "wallet": "assets/icons/wallet.png",
   "wand": "assets/icons/wand.png",
@@ -76,6 +104,15 @@
  },
  "music": {
   "battle": "assets/music/battle.mp3",
+  "crypt": "assets/music/crypt.mp3",
   "death": "assets/music/death.mp3"
+ },
+ "skins": {
+  "alex": "assets/skins/alex.glb",
+  "benny": "assets/skins/benny.glb",
+  "dirty": "assets/skins/dirty.glb",
+  "hunter": "assets/skins/hunter.glb",
+  "knight": "assets/skins/knight.glb",
+  "sphinx": "assets/skins/sphinx.glb"
  }
 }
