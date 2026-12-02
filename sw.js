@@ -1,0 +1,38 @@
+// Service worker: offline cache for the installed web app.
+// build.mjs writes dist/sw.js from this file with the release version and file list filled in.
+const CACHE = "valerchero-0.1.3";
+const RT = 'valerchero-rt';
+const FILES = ["./","index.html","app.webmanifest","game.js?v=0.1.3","assets/ground.jpg","assets/hero.glb","assets/hero.png","assets/icon-180.png","assets/icon-192.png","assets/icon-512.png","assets/icons/armor.png","assets/icons/axe.png","assets/icons/bag.png","assets/icons/belt.png","assets/icons/books.png","assets/icons/boomerang.png","assets/icons/bracer.png","assets/icons/brazier.png","assets/icons/candle.png","assets/icons/chest.png","assets/icons/chicken.png","assets/icons/clock.png","assets/icons/clover.png","assets/icons/coin.png","assets/icons/cross.png","assets/icons/crown.png","assets/icons/dumbbell.png","assets/icons/firestaff.png","assets/icons/garlic.png","assets/icons/heart.png","assets/icons/hourglass.png","assets/icons/knife.png","assets/icons/lightning.png","assets/icons/magnet.png","assets/icons/mirror.png","assets/icons/pentagram.png","assets/icons/pickles.png","assets/icons/pie.png","assets/icons/rune.png","assets/icons/skull.png","assets/icons/sneakers.png","assets/icons/tome.png","assets/icons/vacuum.png","assets/icons/wallet.png","assets/icons/wand.png","assets/icons/water.png","assets/manifest.json","assets/mobs/bat.glb","assets/mobs/death.glb","assets/mobs/golem.glb","assets/mobs/skeleton.glb","assets/music/battle.mp3","assets/music/death.mp3","assets/sfx/boss.mp3","assets/sfx/chest.mp3","assets/sfx/coin.mp3","assets/sfx/death.mp3","assets/sfx/fire.mp3","assets/sfx/gem.mp3","assets/sfx/heal.mp3","assets/sfx/hit.mp3","assets/sfx/hurt.mp3","assets/sfx/kill.mp3","assets/sfx/levelup.mp3","assets/sfx/pentagram.mp3","assets/sfx/select.mp3","assets/sfx/shoot.mp3","assets/sfx/splash.mp3","assets/sfx/whip.mp3","assets/sfx/zap.mp3","assets/sprites/bat.png","assets/sprites/death.png","assets/sprites/ghost.png","assets/sprites/golem.png","assets/sprites/skeleton.png","assets/sprites/slime.png"];
+const FONTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys()
+    .then((ks) => Promise.all(ks.filter((k) => k.startsWith('valerchero-') && k !== CACHE && k !== RT).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', (e) => {
+  const r = e.request;
+  if (r.method !== 'GET') return;
+  const u = new URL(r.url);
+  if (u.origin === self.location.origin) {
+    if (r.mode === 'navigate') {
+      // page: network first, so a new release is seen on the next launch; cache when offline
+      e.respondWith(fetch(r).catch(() => caches.match('./', { cacheName: CACHE, ignoreSearch: true })));
+      return;
+    }
+    e.respondWith(caches.match(r, { cacheName: CACHE }).then((m) => m || fetch(r)));
+    return;
+  }
+  if (FONTS.includes(u.hostname)) {
+    // fonts: cached copy at once, refreshed in the background
+    e.respondWith(caches.open(RT).then((c) => c.match(r).then((m) => {
+      const net = fetch(r).then((res) => { if (res.ok || res.type === 'opaque') c.put(r, res.clone()); return res; }).catch(() => m);
+      return m || net;
+    })));
+  }
+});
