@@ -43,7 +43,7 @@ body.tg{--sa-t:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset
 #slots i{width:6px}
 .slot{position:relative;width:30px;height:30px;border-radius:8px;background:linear-gradient(#3e5384,#26355a);border:2px solid #0b1222;display:inline-flex;align-items:center;justify-content:center}
 .slot.pas{background:linear-gradient(#5a4a7e,#352a55)}
-.slot.evo{background:linear-gradient(#ffcc4a,#d77a12);border-color:#5a3300}
+.slot.evo{background:linear-gradient(#ffcc4a,#d77a12);border-color:#5a3300}.slot.uni{background:linear-gradient(#d68cff,#6a2bd1);border-color:#2a0b55;box-shadow:0 0 10px #b46bff}
 .slot img{width:24px;height:24px;object-fit:contain}
 .slot b{position:absolute;right:-3px;bottom:-4px;font-size:10px;font-weight:900;background:#0b1222;border-radius:6px;padding:0 3px;line-height:13px}
 #bossBar{margin:8px auto 0;width:78%}
@@ -64,6 +64,7 @@ body.tg{--sa-t:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset
 .card:active{transform:translateY(3px);box-shadow:0 2px 0 #0b1222}
 .card.p{background:linear-gradient(180deg,#7a5fb0,#46337a)}
 .card.e{background:linear-gradient(180deg,#ffcf55,#e0861a);color:#3a1a00}
+.card.e.u{background:linear-gradient(180deg,#e2a6ff,#7a2fe0);color:#1a0636;box-shadow:0 0 22px #b46bff}
 .card.g{background:linear-gradient(180deg,#4fae62,#2e7040)}
 .card img{width:58px;height:58px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 2px #0008);background:radial-gradient(circle,#ffffff30,#0000 70%);border-radius:12px}
 .cn{font-weight:900;font-size:18px;text-shadow:0 2px 0 #0007;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
@@ -108,7 +109,7 @@ body.tg{--sa-t:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset
 @keyframes glow{50%{box-shadow:0 6px 0 #5a2600,0 0 52px rgba(255,190,70,.85),inset 0 2px 0 #fff9}}
 .mRow{display:flex;gap:10px;width:100%}
 #shopBtn,#achBtn{flex:1;margin:0;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:18px}
-@media (orientation:landscape){#menu{align-items:flex-end;padding-left:20px;padding-right:calc(20px + env(safe-area-inset-right,0px))}.mTop{max-width:none}.mTitle{width:50%;margin-top:0}#logo{font-size:clamp(32px,6.5vw,64px)}.mBottom{width:50%;max-width:440px;gap:9px}#playBtn{padding:12px;font-size:24px}}
+@media (orientation:landscape){#skinNext{right:auto;left:calc(50% - 64px)}#menu{align-items:flex-end;padding-left:20px;padding-right:calc(20px + env(safe-area-inset-right,0px))}.mTop{max-width:none}.mTitle{width:50%;margin-top:0}#logo{font-size:clamp(32px,6.5vw,64px)}.mBottom{width:50%;max-width:440px;gap:9px}#playBtn{padding:12px;font-size:24px}}
 #toast{position:fixed;left:50%;top:calc(var(--sa-t) + 64px);transform:translate(-50%,-140%);display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:16px;background:linear-gradient(135deg,rgba(60,30,110,.92),rgba(20,24,60,.92));border:2px solid #ffc83d;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 20px rgba(255,200,61,.35);z-index:30;pointer-events:none;opacity:0;max-width:92vw}
 #toast.show{animation:toastIn 3s ease both}
 @keyframes toastIn{0%{opacity:0;transform:translate(-50%,-140%)}12%,82%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-140%)}}
@@ -121,6 +122,19 @@ body.tg{--sa-t:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset
 .ach>i{font-style:normal;font-size:18px}.ach.done{border-color:#7a5b10;background:linear-gradient(90deg,rgba(120,85,10,.45),rgba(13,20,36,.75))}.ach.done>i{color:#7dff8a;font-weight:900}
 .achBar{height:6px;border-radius:4px;background:#0006;margin:4px 0 2px;overflow:hidden}.achBar div{height:100%;background:linear-gradient(90deg,#4fe3ff,#7dff8a)}
 .newAch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:6px}.newAch div{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:12px;background:rgba(255,200,61,.15);border:1px solid #ffc83d;font-weight:800;font-size:13px}.newAch img{width:28px;height:28px}
+.skinArrow{position:absolute;top:46%;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(10,12,34,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:900 32px/1 Rubik,sans-serif;display:grid;place-items:center;padding:0 0 4px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.skinArrow:active{transform:scale(.92)}
+#skinPrev{left:12px}#skinNext{right:12px}
+#skinPlate{display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none}
+#skinName{font-size:22px;font-weight:900;color:#fff;text-shadow:0 2px 0 #000a,0 0 16px rgba(180,120,255,.6)}
+#skinStart{display:flex;align-items:center;gap:6px;padding:3px 12px 3px 4px;border-radius:999px;background:rgba(10,12,34,.55);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:700;color:#d9defc}
+#skinStart img{width:24px;height:24px}
+#playBtn.buy{background:linear-gradient(#b9ff7a,#45c94a 55%,#2a9b3a);border-color:#0f4a1a;box-shadow:0 6px 0 #0f4a1a,0 0 30px rgba(120,255,120,.45),inset 0 2px 0 #fff9;color:#0c3312;animation:none}
+#playBtn.buy img{width:28px;height:28px;vertical-align:-5px;margin-left:4px}
+#playBtn.poor{background:linear-gradient(#9aa3bf,#6b7391);border-color:#2a3048;box-shadow:0 6px 0 #2a3048,inset 0 2px 0 #fff6;color:#1d2236;animation:none}
+#playBtn.poor::after,#playBtn.buy::after{display:none}
+#playBtn.shake{animation:shk .35s}
+@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .mHint{font-size:12px;font-weight:600;color:rgba(255,255,255,.55);pointer-events:none}
 #loading{position:fixed;inset:0;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;gap:14px;font-weight:900;font-size:22px}
 #loadBar{width:60%;max-width:300px;height:14px;border-radius:8px;background:#0d1424;border:2px solid #000;overflow:hidden}
@@ -155,14 +169,16 @@ body.tg{--sa-t:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset
     <div id="logo">VALERCHERO</div>
     <div id="tag">Выживи 30 минут. Потом придёт Смерть.</div>
   </div>
+  <button class="skinArrow" id="skinPrev" aria-label="Предыдущий скин">&#8249;</button>
+  <button class="skinArrow" id="skinNext" aria-label="Следующий скин">&#8250;</button>
   <div class="mBottom">
-    <div class="mHint">Покрути Валеру пальцем</div>
+    <div id="skinPlate"><b id="skinName">Валера</b><span id="skinStart"></span></div>
     <div id="best"></div>
     <button class="btn" id="playBtn">Играть</button>
     <div class="mRow"><button class="btn sec" id="shopBtn">Улучшения</button><button class="btn sec" id="achBtn">Достижения</button></div>
   </div>
 </div>
 <div id="loading"><div>VALERCHERO</div><div id="loadBar"><div id="loadFill"></div></div></div>
-<script src="game.js?v=0.1.6"></script>
+<script src="game.js?v=0.1.7"></script>
 </body>
 </html>
