@@ -86,12 +86,30 @@ body.tg{--sa-t:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset
 .res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:400px}
 .res div{background:#0d1424aa;border-radius:12px;padding:10px 4px;text-align:center}
 .res b{display:block;font-size:22px;font-weight:900}.res span{font-size:12px;opacity:.8}
-#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#4c7fd0,#1b2436 70%);padding:calc(var(--sa-t) + 20px) 16px calc(var(--sa-b) + 24px);z-index:5}
-#logo{font-weight:900;font-size:clamp(38px,12vw,64px);line-height:1;color:#fff;letter-spacing:1px;text-shadow:0 5px 0 #b35a00,0 9px 0 #4a2000,0 0 30px #ffb54a;-webkit-text-stroke:2px #6b3300;transform:rotate(-3deg)}
-#tag{margin:10px 0 6px;font-weight:800;color:#ffe7a8;text-shadow:0 2px 0 #000a}
-#menuHero{height:min(44vh,360px);max-width:80vw;object-fit:contain;filter:drop-shadow(0 12px 10px #0008);animation:idle 2.4s ease-in-out infinite}
-@keyframes idle{50%{transform:translateY(-8px)}}
-#best{margin-top:8px;font-weight:600;opacity:.85;font-size:14px;text-align:center}
+/* menu: live 3D stage under a glass HUD */
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(var(--sa-t) + 12px) 16px calc(var(--sa-b) + 20px);z-index:5;pointer-events:none}
+#menu>*{pointer-events:auto}
+.mTop{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center}
+.pill{display:flex;align-items:center;gap:6px;height:38px;padding:0 14px 0 6px;border-radius:999px;background:rgba(10,12,34,.55);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-weight:900;font-size:17px;color:#ffe08a;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.pill img{width:26px;height:26px;filter:drop-shadow(0 2px 2px #0008)}
+.iconBtn{width:40px;height:40px;border-radius:13px;border:1px solid rgba(255,255,255,.16);background:rgba(10,12,34,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.mTitle{display:flex;flex-direction:column;align-items:center;margin-top:1.5vh;pointer-events:none}
+#logo{position:relative;font-weight:900;font-size:clamp(42px,13.5vw,76px);line-height:.95;letter-spacing:.5px;color:transparent;background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.95) 48%,transparent 58%) -200% 0/250% 100% no-repeat,linear-gradient(180deg,#fffbe0 0%,#ffe066 38%,#ffa21f 72%,#ff7a00 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:2.5px #4a1f00;filter:drop-shadow(0 4px 0 #4a1f00) drop-shadow(0 12px 22px rgba(255,150,40,.5));transform:rotate(-3deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,55%{background-position:-200% 0,0 0}85%,100%{background-position:200% 0,0 0}}
+#tag{margin-top:12px;padding:6px 14px;border-radius:999px;background:linear-gradient(90deg,rgba(255,80,120,.22),rgba(120,90,255,.22));border:1px solid rgba(255,255,255,.18);font-weight:800;font-size:13px;letter-spacing:.3px;color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-shadow:0 1px 2px #0008}
+.mBottom{margin-top:auto;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:12px}
+#best{width:100%;display:grid;grid-template-columns:repeat(3,1fr);border-radius:18px;background:rgba(10,12,34,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 26px rgba(0,0,0,.4);overflow:hidden}
+#best div{padding:9px 4px 8px;text-align:center}#best div+div{border-left:1px solid rgba(255,255,255,.1)}
+#best b{display:block;font-size:19px;font-weight:900;color:#fff}#best span{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#a9b4ff}
+#best.empty{display:block;padding:11px;text-align:center;font-weight:700;font-size:14px;color:#c9d0ff}
+#playBtn{position:relative;overflow:hidden;width:100%;margin:0;padding:17px 20px;border-radius:22px;font-size:28px;letter-spacing:1px;text-transform:uppercase;border:3px solid #5a2600;background:linear-gradient(#ffe27a,#ffb02e 55%,#ff8a12);box-shadow:0 6px 0 #5a2600,0 0 34px rgba(255,170,50,.55),inset 0 2px 0 #fff9;animation:glow 2.2s ease-in-out infinite}
+#playBtn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
+@keyframes glow{50%{box-shadow:0 6px 0 #5a2600,0 0 52px rgba(255,190,70,.85),inset 0 2px 0 #fff9}}
+.mRow{display:flex;gap:10px;width:100%}
+#shopBtn{flex:1;margin:0;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:18px}
+@media (orientation:landscape){#menu{align-items:flex-end;padding-left:20px;padding-right:calc(20px + env(safe-area-inset-right,0px))}.mTop{max-width:none}.mTitle{width:50%;margin-top:0}#logo{font-size:clamp(32px,6.5vw,64px)}.mBottom{width:50%;max-width:440px;gap:9px}#playBtn{padding:12px;font-size:24px}}
+.mHint{font-size:12px;font-weight:600;color:rgba(255,255,255,.55);pointer-events:none}
 #loading{position:fixed;inset:0;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;gap:14px;font-weight:900;font-size:22px}
 #loadBar{width:60%;max-width:300px;height:14px;border-radius:8px;background:#0d1424;border:2px solid #000;overflow:hidden}
 #loadFill{height:100%;width:5%;background:linear-gradient(#ffd75a,#ff9a1f);transition:width .2s}
@@ -116,14 +134,22 @@ body.tg{--sa-t:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset
 <div id="ui"></div>
 <div id="modal" class="modal" hidden></div>
 <div id="menu" hidden>
-  <div id="logo">VALERCHERO</div>
-  <div id="tag">Выживи 30 минут. Потом придёт Смерть.</div>
-  <img id="menuHero" alt="Валера">
-  <button class="btn" id="playBtn">Играть</button>
-  <button class="btn sec" id="shopBtn">Улучшения · <span id="menuGold">0</span> <img src="assets/icons/coin.png" alt="" style="width:18px;height:18px;vertical-align:-3px"></button>
-  <div id="best"></div>
+  <div class="mTop">
+    <div class="pill"><img src="assets/icons/coin.png" alt=""><span id="menuGold">0</span></div>
+    <button class="iconBtn" id="menuSnd" aria-label="Звук"></button>
+  </div>
+  <div class="mTitle">
+    <div id="logo">VALERCHERO</div>
+    <div id="tag">Выживи 30 минут. Потом придёт Смерть.</div>
+  </div>
+  <div class="mBottom">
+    <div class="mHint">Покрути Валеру пальцем</div>
+    <div id="best"></div>
+    <button class="btn" id="playBtn">Играть</button>
+    <div class="mRow"><button class="btn sec" id="shopBtn">Улучшения</button></div>
+  </div>
 </div>
 <div id="loading"><div>VALERCHERO</div><div id="loadBar"><div id="loadFill"></div></div></div>
-<script src="game.js?v=0.1.3"></script>
+<script src="game.js?v=0.1.5"></script>
 </body>
 </html>
