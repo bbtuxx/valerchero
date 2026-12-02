@@ -107,8 +107,20 @@ body.tg{--sa-t:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset
 @keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
 @keyframes glow{50%{box-shadow:0 6px 0 #5a2600,0 0 52px rgba(255,190,70,.85),inset 0 2px 0 #fff9}}
 .mRow{display:flex;gap:10px;width:100%}
-#shopBtn{flex:1;margin:0;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:18px}
+#shopBtn,#achBtn{flex:1;margin:0;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:18px}
 @media (orientation:landscape){#menu{align-items:flex-end;padding-left:20px;padding-right:calc(20px + env(safe-area-inset-right,0px))}.mTop{max-width:none}.mTitle{width:50%;margin-top:0}#logo{font-size:clamp(32px,6.5vw,64px)}.mBottom{width:50%;max-width:440px;gap:9px}#playBtn{padding:12px;font-size:24px}}
+#toast{position:fixed;left:50%;top:calc(var(--sa-t) + 64px);transform:translate(-50%,-140%);display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:16px;background:linear-gradient(135deg,rgba(60,30,110,.92),rgba(20,24,60,.92));border:2px solid #ffc83d;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 20px rgba(255,200,61,.35);z-index:30;pointer-events:none;opacity:0;max-width:92vw}
+#toast.show{animation:toastIn 3s ease both}
+@keyframes toastIn{0%{opacity:0;transform:translate(-50%,-140%)}12%,82%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-140%)}}
+#toast img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 3px #0009)}
+#toast small{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#ffc83d}#toast b{display:block;font-size:17px;font-weight:900}#toast i{display:block;font-style:normal;font-size:12px;opacity:.8;white-space:nowrap}
+.achList{display:flex;flex-direction:column;gap:6px;width:100%;max-width:440px;max-height:58vh;overflow:auto;padding:2px}
+.ach{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 7px;border-radius:14px;background:rgba(13,20,36,.75);border:2px solid #0b1222;text-align:left}
+.ach img{width:40px;height:40px;object-fit:contain;filter:grayscale(1) brightness(.55)}.ach.done img{filter:none}
+.ach>div{flex:1;min-width:0}.ach b{display:block;font-size:14px}.ach span{display:block;font-size:12px;opacity:.8}.ach em{font-style:normal;font-size:11px;opacity:.7}
+.ach>i{font-style:normal;font-size:18px}.ach.done{border-color:#7a5b10;background:linear-gradient(90deg,rgba(120,85,10,.45),rgba(13,20,36,.75))}.ach.done>i{color:#7dff8a;font-weight:900}
+.achBar{height:6px;border-radius:4px;background:#0006;margin:4px 0 2px;overflow:hidden}.achBar div{height:100%;background:linear-gradient(90deg,#4fe3ff,#7dff8a)}
+.newAch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:6px}.newAch div{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:12px;background:rgba(255,200,61,.15);border:1px solid #ffc83d;font-weight:800;font-size:13px}.newAch img{width:28px;height:28px}
 .mHint{font-size:12px;font-weight:600;color:rgba(255,255,255,.55);pointer-events:none}
 #loading{position:fixed;inset:0;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;gap:14px;font-weight:900;font-size:22px}
 #loadBar{width:60%;max-width:300px;height:14px;border-radius:8px;background:#0d1424;border:2px solid #000;overflow:hidden}
@@ -133,6 +145,7 @@ body.tg{--sa-t:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset
 <div id="banner"></div>
 <div id="ui"></div>
 <div id="modal" class="modal" hidden></div>
+<div id="toast"></div>
 <div id="menu" hidden>
   <div class="mTop">
     <div class="pill"><img src="assets/icons/coin.png" alt=""><span id="menuGold">0</span></div>
@@ -146,10 +159,10 @@ body.tg{--sa-t:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset
     <div class="mHint">Покрути Валеру пальцем</div>
     <div id="best"></div>
     <button class="btn" id="playBtn">Играть</button>
-    <div class="mRow"><button class="btn sec" id="shopBtn">Улучшения</button></div>
+    <div class="mRow"><button class="btn sec" id="shopBtn">Улучшения</button><button class="btn sec" id="achBtn">Достижения</button></div>
   </div>
 </div>
 <div id="loading"><div>VALERCHERO</div><div id="loadBar"><div id="loadFill"></div></div></div>
-<script src="game.js?v=0.1.5"></script>
+<script src="game.js?v=0.1.6"></script>
 </body>
 </html>
