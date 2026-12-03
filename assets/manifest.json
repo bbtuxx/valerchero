@@ -6,7 +6,8 @@
  "grounds": {
   "ground": "assets/ground.jpg",
   "ground2": "assets/ground2.jpg",
-  "ground3": "assets/ground3.jpg"
+  "ground3": "assets/ground3.jpg",
+  "ground4": "assets/ground4.jpg"
  },
  "props": {
   "boulder": "assets/props/boulder.glb",
@@ -33,6 +34,7 @@
  "mobs": {
   "bat": "assets/mobs/bat.glb",
   "death": "assets/mobs/death.glb",
+  "flybook": "assets/mobs/flybook.glb",
   "ghost": "assets/mobs/ghost.glb",
   "golem": "assets/mobs/golem.glb",
   "icespirit": "assets/mobs/icespirit.glb",
@@ -60,6 +62,7 @@
   "bracer": "assets/icons/bracer.png",
   "brazier": "assets/icons/brazier.png",
   "candle": "assets/icons/candle.png",
+  "candy": "assets/icons/candy.png",
   "cat": "assets/icons/cat.png",
   "chest": "assets/icons/chest.png",
   "chicken": "assets/icons/chicken.png",
@@ -82,6 +85,7 @@
   "hourglass": "assets/icons/hourglass.png",
   "key": "assets/icons/key.png",
   "knife": "assets/icons/knife.png",
+  "library": "assets/icons/library.png",
   "lid": "assets/icons/lid.png",
   "lightning": "assets/icons/lightning.png",
   "lock": "assets/icons/lock.png",
@@ -94,6 +98,9 @@
   "pie": "assets/icons/pie.png",
   "roulette": "assets/icons/roulette.png",
   "rune": "assets/icons/rune.png",
+  "samovar": "assets/icons/samovar.png",
+  "samovar_evo": "assets/icons/samovar_evo.png",
+  "scythe": "assets/icons/scythe.png",
   "shawarma": "assets/icons/shawarma.png",
   "skull": "assets/icons/skull.png",
   "sneakers": "assets/icons/sneakers.png",
@@ -130,6 +137,7 @@
   "select": "assets/sfx/select.mp3",
   "shoot": "assets/sfx/shoot.mp3",
   "splash": "assets/sfx/splash.mp3",
+  "steam": "assets/sfx/steam.mp3",
   "tick": "assets/sfx/tick.mp3",
   "token": "assets/sfx/token.mp3",
   "whip": "assets/sfx/whip.mp3",
@@ -140,6 +148,7 @@
   "battle": "assets/music/battle.mp3",
   "crypt": "assets/music/crypt.mp3",
   "death": "assets/music/death.mp3",
+  "library": "assets/music/library.mp3",
   "taiga": "assets/music/taiga.mp3"
  },
  "skins": {
