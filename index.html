@@ -168,6 +168,41 @@ body.tg{--sa-t:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset
 #loading{position:fixed;inset:0;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;gap:14px;font-weight:900;font-size:22px}
 #loadBar{width:60%;max-width:300px;height:14px;border-radius:8px;background:#0d1424;border:2px solid #000;overflow:hidden}
 #loadFill{height:100%;width:5%;background:linear-gradient(#ffd75a,#ff9a1f);transition:width .2s}
+/* chest and token roulette: reels of icons stop on the prize; 3 and 5 items get rays, shake and confetti */
+.roul{overflow:hidden}
+.roul .rays{position:absolute;inset:-50%;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg,rgba(255,215,90,.22) 0 10deg,transparent 10deg 20deg);animation:spinR 9s linear infinite}
+.roul.x3 .rays{opacity:.6}.roul.x5 .rays{opacity:.9;background:repeating-conic-gradient(from 0deg,rgba(255,90,140,.25) 0 8deg,rgba(255,215,90,.25) 8deg 16deg,rgba(80,220,255,.22) 16deg 24deg,transparent 24deg 32deg);animation-duration:4s}
+@keyframes spinR{to{transform:rotate(360deg)}}
+.roul .lvTitle{position:relative}.roul.x5 .lvTitle{font-size:42px;animation:jack .6s ease-in-out infinite alternate;background:linear-gradient(90deg,#ff5a7a,#ffd75a,#7dff8a,#4fe3ff,#c48bff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 0 #3a1600)}
+@keyframes jack{to{transform:scale(1.08) rotate(-2deg)}}
+.reels{position:relative;display:flex;flex-direction:column;gap:8px;width:100%;max-width:400px}
+.reel{position:relative;height:70px;border-radius:16px;border:3px solid #0b1222;background:linear-gradient(#141c38,#253564 50%,#141c38);box-shadow:0 5px 0 #0b1222,inset 0 0 18px #000a;overflow:hidden}
+.reel.big{height:104px}
+.reel::before,.reel::after{content:"";position:absolute;top:0;bottom:0;width:22%;z-index:2;pointer-events:none}
+.reel::before{left:0;background:linear-gradient(90deg,#0b1222,transparent)}.reel::after{right:0;background:linear-gradient(-90deg,#0b1222,transparent)}
+.strip{display:flex;gap:6px;padding:4px 0;will-change:transform}
+.cell{flex:none;width:56px;height:56px;border-radius:12px;background:linear-gradient(#4b67a8,#2b3e6e);display:grid;place-items:center;border:2px solid #0b1222}
+.cell img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 2px 2px #0008)}
+.cell.p{background:linear-gradient(#7a5fb0,#46337a)}.cell.e{background:linear-gradient(#ffcf55,#e0861a)}.cell.e.u{background:linear-gradient(#e2a6ff,#7a2fe0)}.cell.g{background:linear-gradient(#4fae62,#2e7040)}
+.cell.tk{width:90px;height:90px;flex-direction:column;gap:2px;place-items:center;align-content:center}.cell.tk img{width:52px;height:52px}.cell.tk b{font-size:11px;font-weight:900;line-height:1.05;text-align:center;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell.sk{background:linear-gradient(#e2a6ff,#7a2fe0)}.cell.gd{background:linear-gradient(#ffcf55,#e0861a);color:#3a1a00}
+.mark{position:absolute;left:50%;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:#ffd75a;box-shadow:0 0 12px #ffd75a;z-index:3;border-radius:2px}
+.reel.stop{border-color:#ffd75a;box-shadow:0 5px 0 #6b3300,0 0 24px #ffc83d88,inset 0 0 18px #000a;animation:rstop .35s}
+@keyframes rstop{40%{transform:scale(1.05)}}
+.skipHint{margin-top:14px;font-size:13px;font-weight:700;opacity:.65}
+.roul.boom{animation:shakeM .5s}.roul.x5.boom{animation:shakeM .9s}
+@keyframes shakeM{10%,50%,90%{transform:translate(-8px,4px)}30%,70%{transform:translate(8px,-4px)}}
+.conf{position:absolute;top:42%;width:10px;height:14px;border-radius:2px;pointer-events:none;z-index:4;animation:conf 1.9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes conf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 260px)) rotate(var(--r));opacity:0}}
+.tokenImg{animation:tokSpin 1.6s linear infinite;filter:drop-shadow(0 0 28px #ffc83d)}
+@keyframes tokSpin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+/* hidden code menu */
+#logo{pointer-events:auto;cursor:default}
+.codeIn{width:100%;max-width:300px;padding:12px 16px;border-radius:14px;border:3px solid #0b1222;background:#0d1424;color:#fff;font:900 22px Rubik,sans-serif;text-align:center;letter-spacing:2px;text-transform:uppercase;outline:none;user-select:text;-webkit-user-select:text}
+.codeIn:focus{border-color:#ffd75a;box-shadow:0 0 16px #ffc83d66}
+.codeIn.shake{animation:shk .35s}
+.codeMsg{min-height:22px;margin-top:10px;font-weight:800;text-align:center}.codeMsg.ok{color:#7dff8a}.codeMsg.bad{color:#ff8a8a}
+#skinStart em{font-style:normal;color:#ffe08a;margin-left:4px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -208,6 +243,6 @@ body.tg{--sa-t:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset
   </div>
 </div>
 <div id="loading"><div>VALERCHERO</div><div id="loadBar"><div id="loadFill"></div></div></div>
-<script src="game.js?v=0.1.10"></script>
+<script src="game.js?v=0.1.11"></script>
 </body>
 </html>
