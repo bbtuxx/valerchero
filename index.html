@@ -102,23 +102,27 @@ body.tg{--sa-t:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset
 .mPill img{width:26px;height:26px;filter:drop-shadow(0 2px 2px #0008)}
 .iconBtn{width:40px;height:40px;border-radius:13px;border:1px solid rgba(255,255,255,.16);background:rgba(10,12,34,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .mTitle{display:flex;flex-direction:column;align-items:center;margin-top:1.5vh;pointer-events:none}
-#logo{position:relative;font-weight:900;font-size:clamp(42px,13.5vw,76px);line-height:.95;letter-spacing:.5px;color:transparent;background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.95) 48%,transparent 58%) -200% 0/250% 100% no-repeat,linear-gradient(180deg,#fffbe0 0%,#ffe066 38%,#ffa21f 72%,#ff7a00 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:2.5px #4a1f00;filter:drop-shadow(0 4px 0 #4a1f00) drop-shadow(0 12px 22px rgba(255,150,40,.5));transform:rotate(-3deg);animation:shine 4.5s ease-in-out infinite}
+#logo{position:relative;font-weight:900;font-size:clamp(42px,13.5vw,76px);line-height:.95;letter-spacing:.5px;color:transparent;background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.95) 48%,transparent 58%) -200% 0/250% 100% no-repeat,linear-gradient(180deg,#f4ffe8 0%,#b8ff7a 38%,#3fe07a 72%,#12a86a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:2.5px #06321f;filter:drop-shadow(0 4px 0 #06321f) drop-shadow(0 12px 22px rgba(80,255,150,.45));transform:rotate(-3deg);animation:shine 4.5s ease-in-out infinite}
+#logoSub{display:flex;align-items:center;gap:7px;margin-top:6px;padding:4px 14px 4px 6px;border-radius:999px;background:#fff;color:#e0213b;font-weight:900;font-size:clamp(14px,4.2vw,20px);letter-spacing:.6px;text-transform:uppercase;border:3px solid #06321f;box-shadow:0 4px 0 #06321f,0 0 22px rgba(255,60,80,.45);transform:rotate(-3deg);animation:pulse 1.8s ease-in-out infinite}
+#logoSub i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e0213b;color:#fff;font-style:normal;font-size:20px;line-height:1}#logoSub span{color:#06321f;font-size:.75em;letter-spacing:.3px;text-transform:none}
 @keyframes shine{0%,55%{background-position:-200% 0,0 0}85%,100%{background-position:200% 0,0 0}}
 .mBottom{margin-top:auto;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:12px}
 #best{width:100%;display:grid;grid-template-columns:repeat(3,1fr);border-radius:18px;background:rgba(10,12,34,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 26px rgba(0,0,0,.4);overflow:hidden}
 #best div{padding:9px 4px 8px;text-align:center}#best div+div{border-left:1px solid rgba(255,255,255,.1)}
-#best b{display:block;font-size:19px;font-weight:900;color:#fff}#best span{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#a9b4ff}
+#best b{display:block;font-size:19px;font-weight:900;color:#fff}#best span{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#9effc4}
 #best.empty{display:block;padding:11px;text-align:center;font-weight:700;font-size:14px;color:#c9d0ff}
-#playBtn{position:relative;overflow:hidden;width:100%;margin:0;padding:17px 20px;border-radius:22px;font-size:28px;letter-spacing:1px;text-transform:uppercase;border:3px solid #5a2600;background:linear-gradient(#ffe27a,#ffb02e 55%,#ff8a12);box-shadow:0 6px 0 #5a2600,0 0 34px rgba(255,170,50,.55),inset 0 2px 0 #fff9;animation:glow 2.2s ease-in-out infinite}
+#playBtn{position:relative;overflow:hidden;width:100%;margin:0;padding:17px 20px;border-radius:22px;font-size:28px;letter-spacing:1px;text-transform:uppercase;border:3px solid #06321f;color:#06321f;background:linear-gradient(#e8ff9a,#7cf06a 55%,#22c46e);box-shadow:0 6px 0 #06321f,0 0 34px rgba(90,255,140,.5),inset 0 2px 0 #fff9;animation:glow 2.2s ease-in-out infinite}
+#playBtn.lock{font-size:15px;text-transform:none;letter-spacing:0;line-height:1.25}
+.modal.banMode .card{outline:3px dashed #ff4d5e;outline-offset:2px;filter:saturate(.6)}
 #playBtn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite}
 @keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
-@keyframes glow{50%{box-shadow:0 6px 0 #5a2600,0 0 52px rgba(255,190,70,.85),inset 0 2px 0 #fff9}}
+@keyframes glow{50%{box-shadow:0 6px 0 #06321f,0 0 52px rgba(120,255,160,.8),inset 0 2px 0 #fff9}}
 .mRow{display:flex;gap:10px;width:100%}
 #shopBtn,#achBtn,#topBtn{flex:1;margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:18px;padding:7px 4px 8px;font-size:14px}
 .mRow .btn img{width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 2px 2px #0007)}.mRow .btn img:not([src]){display:none}
-#stageBtn{pointer-events:auto;position:relative;margin-top:12px;display:flex;align-items:center;gap:9px;padding:5px 16px 5px 6px;border-radius:999px;background:linear-gradient(90deg,rgba(255,80,120,.28),rgba(120,90,255,.3));border:1px solid rgba(255,255,255,.25);color:#fff;font:inherit;text-align:left;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#stageBtn{pointer-events:auto;position:relative;margin-top:12px;display:flex;align-items:center;gap:9px;padding:5px 16px 5px 6px;border-radius:999px;background:linear-gradient(90deg,rgba(255,70,90,.3),rgba(40,220,150,.3));border:1px solid rgba(255,255,255,.25);color:#fff;font:inherit;text-align:left;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
 #stageBtn img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 2px #0008)}#stageBtn img:not([src]){visibility:hidden}
-#stageBtn small{display:block;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#d7c9ff;line-height:1.1}
+#stageBtn small{display:block;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#c9ffe0;line-height:1.1}
 #stageBtn b{display:block;font-size:16px;font-weight:900;text-shadow:0 1px 2px #0008;line-height:1.15}
 #stageBtn i{font-style:normal;font-size:12px;opacity:.85;margin-left:2px}
 #stageBtn em{position:absolute;top:-7px;right:-6px;padding:2px 6px;border-radius:8px;background:#ff3d6e;font-style:normal;font-size:10px;font-weight:900;text-transform:uppercase;box-shadow:0 2px 6px #0008;animation:pulse 1.2s ease-in-out infinite}
@@ -231,6 +235,7 @@ body.tg{--sa-t:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset
   </div>
   <div class="mTitle">
     <div id="logo">VALERCHERO</div>
+    <div id="logoSub"><i>+</i>БОЛЬНЯК<span>update</span></div>
     <button id="stageBtn"><img id="stageIc" alt=""><span><small>Локация</small><b id="stageName">Луг</b></span><i>&#9662;</i><em id="stageNew" hidden>new</em></button>
   </div>
   <button class="skinArrow" id="skinPrev" aria-label="Предыдущий скин">&#8249;</button>
@@ -243,6 +248,6 @@ body.tg{--sa-t:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset
   </div>
 </div>
 <div id="loading"><div>VALERCHERO</div><div id="loadBar"><div id="loadFill"></div></div></div>
-<script src="game.js?v=0.1.15"></script>
+<script src="game.js?v=0.1.16"></script>
 </body>
 </html>
